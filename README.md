@@ -1,14 +1,4 @@
-# Tugas Mandiri 5 - Object Filling
-
 ## Implementasi Scan Line Polygon Fill
-
-| Informasi | Keterangan |
-| --- | --- |
-| Mata Kuliah | Grafika Komputer |
-| Materi | Object Filling |
-| Algoritma | Scan Line Polygon Fill |
-| Bahasa Pemrograman | Python |
-| Library Visualisasi | Matplotlib |
 
 ## 1. Pendahuluan
 
