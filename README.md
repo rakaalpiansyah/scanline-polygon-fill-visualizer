@@ -140,7 +140,7 @@ python scanline_polygon_fill.py --animate --interval 120
 
 ## 9. Hasil Implementasi
 
-Program menghasilkan **2176 piksel** terisi untuk poligon contoh. Hasil
+Poligon contoh memiliki **2174 piksel unik**. Dua rentang yang bertemu di titik (52, 20) dan (30, 30) hanya menghitung setiap titik sekali. Hasil
 visualisasi tersedia pada file [`hasil_scanline.png`](./hasil_scanline.png).
 
 ![Hasil visualisasi Scan Line Polygon Fill](./hasil_scanline.png)

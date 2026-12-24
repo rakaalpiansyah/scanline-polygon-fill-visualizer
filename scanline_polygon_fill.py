@@ -81,7 +81,9 @@ def scanline_polygon_fill(vertices: Sequence[Point]) -> list[Point]:
             # ceil/floor memastikan hanya pusat piksel di dalam pasangan titik
             # potong yang diwarnai.
             for x in range(math.ceil(left), math.floor(right) + 1):
-                filled_pixels.append((x, y))
+                # Dua rentang dapat bertemu di satu titik sudut cekung.
+                if not filled_pixels or filled_pixels[-1] != (x, y):
+                    filled_pixels.append((x, y))
 
     return filled_pixels
 
