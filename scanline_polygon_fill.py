@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import math
+from fractions import Fraction
 from pathlib import Path
 from typing import Sequence
 
@@ -300,7 +301,12 @@ def parse_args() -> argparse.Namespace:
         default=180,
         help="Jeda antar-frame animasi dalam milidetik. Default: 180.",
     )
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.interval <= 0:
+        parser.error("--interval harus positif")
+    if args.animation_output and not 10 <= args.interval <= 655350:
+        parser.error("Interval GIF harus antara 10 dan 655350 milidetik")
+    return args
 
 
 def main() -> None:
@@ -311,7 +317,9 @@ def main() -> None:
         figure, animation = create_animation(DEFAULT_POLYGON, args.interval)
 
         if args.animation_output:
-            frames_per_second = max(1, round(1000 / args.interval))
+            # GIF menyimpan durasi setiap frame dalam satuan 10 milidetik.
+            duration_ms = ((args.interval + 5) // 10) * 10
+            frames_per_second = Fraction(1000, duration_ms)
             animation.save(
                 args.animation_output,
                 writer=PillowWriter(fps=frames_per_second),

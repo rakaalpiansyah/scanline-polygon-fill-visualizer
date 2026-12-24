@@ -132,7 +132,8 @@ python scanline_polygon_fill.py --animation-output animasi_scanline.gif --no-sho
 ```
 
 Kecepatan animasi dapat diatur menggunakan opsi `--interval`. Nilainya
-ditentukan dalam milidetik:
+ditentukan dalam milidetik. Untuk ekspor GIF, pilih 10 sampai 655350 milidetik.
+Durasi dibulatkan ke kelipatan 10 milidetik terdekat.
 
 ```bash
 python scanline_polygon_fill.py --animate --interval 120
