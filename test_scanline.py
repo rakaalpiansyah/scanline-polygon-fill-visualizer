@@ -1,9 +1,17 @@
 import unittest
+from unittest.mock import patch
 
-from scanline_polygon_fill import DEFAULT_POLYGON, scanline_polygon_fill
+from scanline_polygon_fill import DEFAULT_POLYGON, parse_args, scanline_polygon_fill
 
 
 class ScanlineTests(unittest.TestCase):
+    def test_invalid_animation_interval_is_rejected(self):
+        for value in ["0", "-1", "9", "655360"]:
+            with self.subTest(value=value), patch("sys.argv", ["scan", "--animation-output", "test.gif", "--interval", value]):
+                with patch("sys.stderr"), self.assertRaises(SystemExit) as error:
+                    parse_args()
+                self.assertEqual(error.exception.code, 2)
+
     def test_default_polygon_counts_notch_once(self):
         pixels = scanline_polygon_fill(DEFAULT_POLYGON)
         self.assertEqual(pixels.count((30, 30)), 1)
